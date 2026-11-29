@@ -32,7 +32,12 @@ jobs:
           cache: false
       - run: go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.5.4 catalog-check catalog.json
       - run: node scripts/make-icons.mjs --check
+      # Once the server's release branch is cut, the owner sets the repository variable
+      # REQUIRE_NEWEST to true: then a first-party module with nothing for the newest server
+      # stops the publish (check-api.mjs --require-newest).
       - run: node scripts/check-api.mjs catalog.json
+        env:
+          REQUIRE_NEWEST: ${{ vars.REQUIRE_NEWEST }}
       - id: compare
         env:
           GH_TOKEN: ${{ github.token }}
