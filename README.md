@@ -61,7 +61,7 @@ node --test scripts/check-api.test.mjs
 node scripts/check-api.mjs catalog.json
 ```
 
-`check-api.mjs` checks what `catalog-check` leaves to the server: that every version's module API is one a server takes (5 today), that a version a server installs names a `minServer` that reads its `sdui.json`, that every API-5 version a server installs has its `integration` summary, within the limits a server holds it to, and that a version's `status` is one a server knows, with the `statusNote` an unfinished one needs. It also notes which modules have no version for the newest server yet, which modules' newest version is for an older module API, and which versions have no `ui` summary. The command before it runs its own tests.
+`check-api.mjs` checks what `catalog-check` leaves to the server: that every version's module API is one a server takes (5 for 0.8 servers and 6 for 0.9 servers, listed side by side during the changeover), that a version a server installs names a `minServer` that reads its `sdui.json`, that an API 6 version is made for 0.9 (`minServer` 0.9.0-alpha or later, `maxServer` one series such as `0.9.x`, never `0.x`, and a `status`), that every version a server installs has its `integration` summary, within the limits a server holds it to, and that a version's `status` is one a server knows, with the `statusNote` an unfinished one needs. It also notes which modules have no version for the newest server yet, which modules' newest version is for an older module API, and which versions have no `ui` summary. With `--require-newest` (publish passes it when the repository variable `REQUIRE_NEWEST` is `true`, set once the server's release branch is cut), a first-party module with no version for the newest server fails the check instead of being noted. The command before it runs its own tests.
 
 **How it changes.** `scripts/refresh.sh` looks at every listed module's GitHub releases and adds any version not yet listed, once that release's signature checks out. The **refresh** workflow runs it four times a day, and when asked from the Actions tab. **publish** then signs the new file and puts it on the `catalog` release.
 
@@ -87,9 +87,9 @@ A version is listed the usual way, by `scripts/refresh.sh` or `catalog-add`, fro
 
 | Field | What it is |
 |---|---|
-| `api` | `5`. |
-| `minServer` | `0.8.0-alpha` or later: the first server that takes module API 5. `check-api.mjs` refuses an earlier one. |
-| `maxServer` | The newest series it was tested with, such as `0.8.x`. |
+| `api` | `6` for the 0.9 line; `5` for the 0.8 line, until it is pruned at 0.9.1. |
+| `minServer` | `0.9.0-alpha` or later for API 6 (`0.8.0-alpha` or later for API 5): the first server that takes it. `check-api.mjs` refuses an earlier one. |
+| `maxServer` | The series it was made for: `0.9.x` for API 6 (`0.8.x` for API 5). A 0.9 server reads it as written, and `check-api.mjs` refuses `0.x` or `*` on API 6. |
 | `delivery` | `helper`, `program` or `web`. A `library` (such as WittyModule) is never installed on its own and has no versions here. |
 | `license` | `AGPL-3.0-or-later` for the project's own modules. |
 | `platforms` | Every archive holds `module.json`, `sdui.json` and `integration.json` at its root, covered by the release's signed checksum list like every other file. The catalogue doesn't name them: the server reads them from the installed version's folder. |

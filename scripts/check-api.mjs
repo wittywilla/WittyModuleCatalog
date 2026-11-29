@@ -11,31 +11,45 @@
 //     servers from FIRST_SERVER[api] read, so its minServer is at least that;
 //   - a version that a server installs carries integration.json, and its entry has the `integration` summary `wittymodule catalog-add`
 //     writes from it, within the limits a server holds it to: the store's "What this adds";
-//   - its `status`, when it has one, is stable, beta, experimental or incomplete, and an
-//     experimental or incomplete version says why in `statusNote`: one line of plain text of
-//     at most 500 characters, which the store shows before anyone installs it;
+//   - its `status` is stable, beta, experimental or incomplete (from module API 6 every version
+//     has one), and an experimental or incomplete version says why in `statusNote`: one line of
+//     plain text of at most 500 characters, which the store shows before anyone installs it;
+//   - from module API 6, a version is made for one series of servers: minServer is at least
+//     FIRST_SERVER[api], and maxServer is a series such as 0.9.x that reaches it, never 0.x or *;
 //   - as notes: which modules have no version for the newest server series, which have no
 //     version for the newest module API yet (they need a new release), and which installed
 //     versions have no `ui` summary of their sdui.json.
 //
-//   node scripts/check-api.mjs [catalog.json]
+//   node scripts/check-api.mjs [--require-newest] [catalog.json]
 //
-// Servers take module API 5 only, with no backwards compatibility, and every API 5 version
-// carries sdui.json and integration.json. The numbers are WittyModule's (manifest.go: API,
-// MinAPI; catalog.go: the summary's limits) and the server's (internal/modules/sdui.go). Raise them here in the same change that lists the first version
-// of a new API.
+// With --require-newest (or REQUIRE_NEWEST=true, which publish.yml passes from the repository
+// variable of that name once the server's release branch is cut), a first-party module
+// (repo wittywilla/...) with no version for the newest server is a problem, not a note: the
+// catalogue can't be published for that server while any of its own modules would be left behind.
+//
+// Each server takes one module API, with no backwards compatibility: a 0.8 server API 5, a 0.9
+// server API 6. During the changeover the catalogue lists both lines side by side, and each server
+// picks its own. The numbers are WittyModule's (manifest.go: API, MinAPI, FirstServer;
+// catalog.go: the summary's limits) and the server's (internal/modules/sdui.go). Raise them here
+// in the same change that lists the first version of a new API, and drop the older one when its
+// line is pruned.
 
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export const MIN_API = 5
-export const MAX_API = 5
+export const MAX_API = 6
 export const SDUI_FROM_API = 5
 export const INTEGRATION_FROM_API = 5
+// From this API every version says its status, and is made for one series of servers.
+export const STRICT_FROM_API = 6
 // The first server each API runs on.
-export const FIRST_SERVER = { 5: '0.8.0-alpha' }
-// The newest server series; the note lists modules with no version for it.
-export const NEWEST_SERVER = '0.8.0-alpha'
+export const FIRST_SERVER = { 5: '0.8.0-alpha', 6: '0.9.0-alpha' }
+// The newest server series; the note (or, with --require-newest, the problem) lists modules
+// with no version for it.
+export const NEWEST_SERVER = '0.9.0-alpha'
+// Modules published from these GitHub owners are first-party.
+const FIRST_PARTY = ['wittywilla']
 // A version's status (WittyModule manifest.go: Status*, MaxStatusNote).
 const STATUSES = ['stable', 'beta', 'experimental', 'incomplete']
 const NEEDS_NOTE = ['experimental', 'incomplete']
@@ -121,13 +135,12 @@ export function integrationProblems(s) {
 }
 
 /**
- * Whether a server version is at most maxServer, which may be a series such as 0.8.x. As a
- * server reads it (internal/modules/widen.go), a pre-1.0 series such as 0.6.x stands for any
- * 0.x server: before 1.0 the module API number decides what fits, not the minor version.
+ * Whether a server version is at most maxServer, which may be a series such as 0.9.x, read
+ * exactly as written: a 0.9 server reads no range wider than it says.
  */
-function atMost(server, max) {
-  if (/^0\.\d+\.x$/.test(max)) max = '0.x'
-  if (max === '0.x') return String(server).startsWith('0.')
+export function atMost(server, max) {
+  const whole = /^(\d+)\.x$/.exec(max)
+  if (whole) return Number(String(server).split('.')[0]) <= +whole[1]
   const m = /^(\d+)\.(\d+)\.x$/.exec(max)
   if (m) {
     const [maj, min] = String(server).split('.').map(Number)
@@ -142,7 +155,7 @@ function atMost(server, max) {
  * built for an older module API, so they need a new release (`oldAPI`, as "id version (API n)"),
  * and versions with no `ui` summary (`noUI`).
  */
-export function check(catalog) {
+export function check(catalog, { requireNewest = false } = {}) {
   const problems = [], noNewest = [], noUI = [], oldAPI = []
   let versions = 0
   for (const mod of catalog.modules || []) {
@@ -161,6 +174,19 @@ export function check(catalog) {
         problems.push(`${at}: built for module API ${v.api}, which carries sdui.json, so minServer must be ${first} or later, not ${v.minServer}`)
       }
       for (const p of statusProblems(v.status, v.statusNote)) problems.push(`${at}: ${p}`)
+      if (v.api >= STRICT_FROM_API) {
+        if (v.status === undefined) problems.push(`${at}: built for module API ${v.api}, which says its status: stable, beta, experimental or incomplete`)
+        // (A version a server installs has had its minServer checked above, for sdui.json.)
+        if (!installed && (typeof v.minServer !== 'string' || compare(v.minServer, first) < 0)) {
+          problems.push(`${at}: built for module API ${v.api}, so minServer must be ${first} or later, not ${v.minServer}`)
+        }
+        const series = first.split('.').slice(0, 2).join('.') + '.x'
+        if (typeof v.maxServer !== 'string' || /^(\*|x|\d+\.x)$/.test(v.maxServer)) {
+          problems.push(`${at}: maxServer ${v.maxServer} covers more than one series of servers: say ${series}`)
+        } else if (!atMost(first, v.maxServer)) {
+          problems.push(`${at}: maxServer ${v.maxServer} stops before ${first}, the first server module API ${v.api} runs on: say ${series}`)
+        }
+      }
       if (v.api >= INTEGRATION_FROM_API && installed) {
         if (v.integration === undefined) {
           problems.push(`${at}: built for module API ${v.api}, which carries integration.json, and it has no integration summary: list it with \`wittymodule catalog-add\` from WittyModule 0.5.2 or later`)
@@ -171,17 +197,25 @@ export function check(catalog) {
         problems.push(`${at}: an integration summary on a version built for module API ${v.api}, which carries no integration.json`)
       }
       if (v.api >= SDUI_FROM_API && installed && !v.ui) noUI.push(at)
-      if (!v.withdrawn && compare(NEWEST_SERVER, v.minServer) >= 0 && atMost(NEWEST_SERVER, v.maxServer)) fitsNewest = true
+      if (!v.withdrawn && v.api === MAX_API && compare(NEWEST_SERVER, v.minServer) >= 0 && atMost(NEWEST_SERVER, v.maxServer)) fitsNewest = true
       if (!v.withdrawn && installed && (!newest || compare(v.version, newest.version) > 0)) newest = v
     }
-    if ((mod.versions || []).length && !fitsNewest) noNewest.push(mod.id)
+    if ((mod.versions || []).length && !fitsNewest) {
+      noNewest.push(mod.id)
+      const owner = String(mod.repo || '').split('/')[0].toLowerCase()
+      if (requireNewest && FIRST_PARTY.includes(owner)) {
+        problems.push(`${mod.id}: no listed version fits server ${NEWEST_SERVER}, and it is a first-party module: release its ${NEWEST_SERVER.split('.').slice(0, 2).join('.')} line before publishing`)
+      }
+    }
     if (newest && newest.api < MAX_API) oldAPI.push(`${mod.id} ${newest.version} (API ${newest.api})`)
   }
   return { problems, noNewest, noUI, oldAPI, versions }
 }
 
-function main(file) {
-  const r = check(JSON.parse(fs.readFileSync(file, 'utf8')))
+function main(args) {
+  const requireNewest = args.includes('--require-newest') || process.env.REQUIRE_NEWEST === 'true'
+  const file = args.find((a) => !a.startsWith('--')) || 'catalog.json'
+  const r = check(JSON.parse(fs.readFileSync(file, 'utf8')), { requireNewest })
   if (r.noUI.length) {
     console.log(`note: versions with sdui.json and no ui summary (list them with a wittymodule that writes one): ${r.noUI.join(', ')}`)
   }
@@ -199,5 +233,5 @@ function main(file) {
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main(process.argv[2] || 'catalog.json')
+  main(process.argv.slice(2))
 }
