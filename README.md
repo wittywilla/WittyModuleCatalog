@@ -22,11 +22,11 @@ The catalogue only **offers**. What runs is decided by the signed checksum list 
 
 ## How it fits
 
-WittyMediaServer 0.8.0-alpha takes module API 5 only, with no backwards compatibility, and this list holds module API 5 versions only: every module listed has a version built for API 5, for WittyMediaServer 0.8.0-alpha through 0.8.x. WittyModule is listed with no versions, because it's a library that reaches a server inside the modules built with it.
+Each server takes one module API, with no backwards compatibility: WittyMediaServer 0.9 takes module API 6 only, made for 0.9.0-alpha through 0.9.x, and a 0.8 server takes API 5, made for 0.8.0-alpha through 0.8.x. This list can hold both lines side by side, and each server picks its own. A 0.9 server never offers a version made for 0.8: a module with no 0.9 version yet shows as **Not available yet** in its store, and one already installed is turned off, with nothing it saved lost, until it's updated. WittyModule is listed with no versions, because it's a library that reaches a server inside the modules built with it.
 
 ## How to get it
 
-You don't fetch it by hand. A server's store reads it: **Settings → Modules → Browse the store → Add**, on WittyMediaServer 0.8.0-alpha or later.
+You don't fetch it by hand. A server's store reads it: **Settings → Module store**, on the **Browse** tab, with **Install**.
 
 It's published at `https://github.com/wittywilla/WittyModuleCatalog/releases/download/catalog/catalog.json`, with `catalog.json.sig` and the module icons beside it. They're replaced whenever `catalog.json` or an icon changes on `main`.
 
@@ -107,17 +107,17 @@ A version can also say how finished it is, and its entry here says the same, so 
 
 | Field | What it is |
 |---|---|
-| `status` | `stable` (the same as leaving it out), `beta`, `experimental` or `incomplete`, from the release's `module.json`. |
+| `status` | `stable`, `beta`, `experimental` or `incomplete`, from the release's `module.json`. An API 6 version must say one. An API 5 version may leave it out, which means `stable`. |
 | `statusNote` | One line of plain text, at most 500 characters: what isn't done or may break. **Required** when `status` is `experimental` or `incomplete`, and shown to an administrator before they agree to install it. |
 | `ui` | What the version's `sdui.json` adds to the apps: `pages` (`[{id, title}]`, at most 32, titles of at most 120 characters), `navigation` (the menu entries' labels, at most 16 of at most 40 characters), `settings` (whether it describes settings), `sources` and `inserts` (how many). `catalog-add` reads it from the `sdui.json` inside the signed archive, checked against the signed list. |
 
 A server goes by the release itself, never by these copies: it reads the status from the signed manifest it downloads, and installs an `experimental` or `incomplete` version only after an administrator reads the note and agrees. So an entry's `status` can't make a version look more finished than it is, and leaving `status` out of an entry hides nothing.
 
-`check-api.mjs` refuses a status a server doesn't know, and an `experimental` or `incomplete` version without a note. A reader that doesn't know these fields ignores them, so the catalogue's format stays 1.
+`check-api.mjs` refuses a status a server doesn't know, an API 6 version with no status, and an `experimental` or `incomplete` version without a note. A reader that doesn't know these fields ignores them, so the catalogue's format stays 1.
 
 ### What it adds to a server: `integration`
 
-A module owns its whole feature: its routes on the server, its screens in the web app, its settings, its setup steps, its own database and its lifecycle, all declared in `integration.json` beside `module.json` (WittyMediaServer's `docs/MODULES-API5.md`). A helper, program or web bundle must carry it: `wittymodule check` and `catalog-add` refuse one without it, or with one that doesn't pass the checks a server makes.
+A module owns its whole feature: its routes on the server, its screens in the web app, its settings, its setup steps, its own database and its lifecycle, all declared in `integration.json` beside `module.json` (WittyMediaServer's `docs/MODULES-API5.md`, which keeps its old name and covers module API 6). A helper, program or web bundle must carry it: `wittymodule check` and `catalog-add` refuse one without it, or with one that doesn't pass the checks a server makes.
 
 `catalog-add` writes a summary of it into the version's entry, read from the `integration.json` inside the signed archive. A server's store shows it on the module's page as **What this adds**, before anything is downloaded; once a version is installed, the server reads the file itself, which says more (who may call each route, the setup steps, the kinds of library whose pages it draws).
 
@@ -134,9 +134,10 @@ A module owns its whole feature: its routes on the server, its screens in the we
 {
   "version": "0.4.0",
   "delivery": "helper",
-  "api": 5,
-  "minServer": "0.8.0-alpha",
-  "maxServer": "0.8.x",
+  "api": 6,
+  "minServer": "0.9.0-alpha",
+  "maxServer": "0.9.x",
+  "status": "stable",
   "ui": { "pages": [{ "id": "couch", "title": "Game PCs" }], "navigation": ["Game PCs"] },
   "integration": { "routes": 12, "screens": ["/couch", "/couch/:id", "/couch/:id/play/:app"], "settings": ["Game PCs"], "data": true, "feature": "games" }
 }
@@ -144,7 +145,7 @@ A module owns its whole feature: its routes on the server, its screens in the we
 
 `check-api.mjs` refuses a version a server installs that has no `integration`, and a summary with a field or a size a server doesn't take.
 
-**Working on a Mac?** Start with WittyMediaServer's [MAC-START-HERE.md](https://github.com/wittywilla/WittyMediaServer/blob/v0.8.1-alpha/MAC-START-HERE.md): what to install, what to clone, and every Mac task in order.
+**Working on a Mac?** Start with WittyMediaServer's [MAC-START-HERE.md](https://github.com/wittywilla/WittyMediaServer/blob/v0.9.0-alpha/MAC-START-HERE.md): what to install, what to clone, and every Mac task in order.
 
 ## Licence
 
