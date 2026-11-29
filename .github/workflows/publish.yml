@@ -30,9 +30,14 @@ jobs:
           go-version: "1.27.x"
           check-latest: true
           cache: false
-      - run: go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.5.4 catalog-check catalog.json
+      - run: go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.6.0 catalog-check catalog.json
       - run: node scripts/make-icons.mjs --check
+      # Once the server's release branch is cut, the owner sets the repository variable
+      # REQUIRE_NEWEST to true: then a first-party module with nothing for the newest server
+      # stops the publish (check-api.mjs --require-newest).
       - run: node scripts/check-api.mjs catalog.json
+        env:
+          REQUIRE_NEWEST: ${{ vars.REQUIRE_NEWEST }}
       - id: compare
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,7 +94,7 @@ jobs:
           key="$RUNNER_TEMP/module.key"
           trap 'rm -f "$key"' EXIT
           (umask 077; printf '%s\n' "$SIGNING_KEY" > "$key")
-          go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.5.4 catalog-sign -key "$key" signed/catalog.json
+          go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.6.0 catalog-sign -key "$key" signed/catalog.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: signature
@@ -117,3 +122,25 @@ jobs:
           # first, so that a catalogue naming a new icon is never there before the icon is.
           gh release upload catalog -R "$GITHUB_REPOSITORY" --clobber out/*.png
           gh release upload catalog -R "$GITHUB_REPOSITORY" --clobber out/catalog.json out/catalog.json.sig
+
+  # The website lists the catalogue's modules, but its own schedule can run an hour late, so a
+  # published catalogue starts its build. That needs SITE_BUILD_TOKEN: a fine-grained token for wittywilla/WittyMediaServer.com
+  # only, with Actions read and write and nothing else (the server's docs/PUBLISHING.md, "The
+  # website, after a release"). Without it this only says so; a failure here never fails the catalogue.
+  website:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Rebuild wittymediaserver.com
+        env:
+          GH_TOKEN: ${{ secrets.SITE_BUILD_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No SITE_BUILD_TOKEN: the website picks this up on its own schedule"
+            exit 0
+          fi
+          gh workflow run publish.yml -R wittywilla/WittyMediaServer.com --ref main \
+            && echo "Started the website's build" \
+            || echo "::warning::Couldn't start the website's build; it picks this up on its own schedule"
