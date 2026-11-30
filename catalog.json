@@ -1,8 +1,8 @@
 {
   "format": 1,
   "name": "WittyMediaServer modules",
-  "serial": 99,
-  "generated": "2026-11-25T10:38:06Z",
+  "serial": 118,
+  "generated": "2026-11-30T06:18:32Z",
   "modules": [
     {
       "id": "wittybluray",
@@ -33,6 +33,84 @@
       "updates": "All of the engine: playlists and clips, running a disc's program and its Java programs, reading menus and subtitles; and a Blu-ray's page: its sections in every app, why a playlist is the film, and the names given to its playlists and chapters, kept in its own database.",
       "stays": "Drawing menus into pictures stays with the server, and so does refusing encrypted discs and checking what the engine says, on purpose. The session code that turns steps into streams stays too. Which playlist is a disc's film, and an administrator's choice of another, are kept with the server's copy of the disc.",
       "versions": [
+        {
+          "version": "0.6.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "programs",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.5.x line.",
+          "sums": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-darwin-amd64.tar.gz",
+              "size": 6684272,
+              "sha256": "78cedbcbd0a8109ab11bdf2e1c7834d36b3cfd628628f80ba29bbe0658a3bd08"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-darwin-arm64.tar.gz",
+              "size": 6269460,
+              "sha256": "1435a686b0b86d9d98a190c950152462bc4576da1278481711e68e24d482b26e"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-freebsd-amd64.tar.gz",
+              "size": 6502266,
+              "sha256": "cafbe209a8825a5e7f3deba0c4060d9f8a0bf968f112348432e54f28d03228b1"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-freebsd-arm64.tar.gz",
+              "size": 5967996,
+              "sha256": "21b63ff2b2b23fa70a651963883c68e03dc177108af6ce458aa0c7f70a94e806"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-linux-386.tar.gz",
+              "size": 6338057,
+              "sha256": "b47c71d71b19cc20155d1c0382ae86ce993e7884b6aca5ac00e19cd85dc3efae"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-linux-amd64.tar.gz",
+              "size": 6639490,
+              "sha256": "7d457336a67280690e7bc11c6d2afac6fd2edb0e7a345fce2dc1bde2408d61ef"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-linux-armv7.tar.gz",
+              "size": 6362625,
+              "sha256": "6067b6dca6ed57b57e8deb2bae1782d41392afe633a333eb44d7347e034c83e5"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-linux-arm64.tar.gz",
+              "size": 6088431,
+              "sha256": "55cb6903c6a44b8e56765ba9abac91075ceaaad76f39f0097ef933b689f37a9e"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-windows-amd64.zip",
+              "size": 6759532,
+              "sha256": "ad59a1a6453b0933c1347760f87cab9f3b18085ac595c25753d3acb57efd0c23"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyBluray/releases/download/v0.6.0/wittybluray-0.6.0-windows-arm64.zip",
+              "size": 6145343,
+              "sha256": "da942a33e47beef27a2573d73fb533607a08d6b0ab63f57afb0d221e00db3a3e"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "sources": 9,
+            "inserts": 9
+          },
+          "integration": {
+            "routes": 6,
+            "data": true
+          }
+        },
         {
           "version": "0.5.3",
           "delivery": "helper",
@@ -366,6 +444,87 @@
       "updates": "All of the engine (reading images, playing them as one stream, its FLAC encoder), the CD player in the web app, and finding which album a disc is, on every app.",
       "stays": "Asking MusicBrainz and fetching covers, the stream's FFmpeg conversion and how a library shows a disc stay with the server: the process that reads an image never has a network.",
       "versions": [
+        {
+          "version": "0.4.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.3.x line.\n\n### Changed and fixed\n\n- **A CD opened straight from its address goes in** (#24): if the app's player wasn't ready yet, the disc never went in and the deck said LOADING for good. The deck now puts it in again until the player has it. When the app never loads the player (seen in TV mode), that needs the server's fix, WittyMediaServer#885.\n- **Channel up and down change tracks** on a TV remote (#24).\n- **In TV mode the deck's tooltips don't name keyboard keys** (#24).",
+          "sums": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-darwin-amd64.tar.gz",
+              "size": 3914703,
+              "sha256": "0f84bb65abab00ea716ab8af5e5d62b5acdb5257705deaab73670f9d5857a898"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-darwin-arm64.tar.gz",
+              "size": 3606465,
+              "sha256": "8970dbb43c0641edd71b3ce74ec4bd945ffa6cef52d7b68ab11d79ccb974f8da"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-freebsd-amd64.tar.gz",
+              "size": 3832852,
+              "sha256": "08a458d605a46e12b818889412c0afeabb790793ac6821e8aaece1742b889062"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-freebsd-arm64.tar.gz",
+              "size": 3451024,
+              "sha256": "1cca34d209ea10e5b82f7e9f57ebe3599c7027b84d8f9b500f7a39be3a8f33a1"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-linux-386.tar.gz",
+              "size": 3724346,
+              "sha256": "f52da63e2ca9f047a1eec2b128c7de6b390331a93affe9291c773c42ef2e60f4"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-linux-amd64.tar.gz",
+              "size": 3852380,
+              "sha256": "23853b0f79ce0a251e7e506292d1d51a4d982f6c887a2e2cffd6266875801a60"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-linux-armv7.tar.gz",
+              "size": 3754842,
+              "sha256": "2c014ec6b3f30ab744b0c3ae8179c1157c2d7a6b5b2a41f77b19548659badb42"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-linux-arm64.tar.gz",
+              "size": 3474297,
+              "sha256": "28ba0c3569bb5b91608c0029b1ba146b95f989ddfba53bbb70fdc049cfc1410e"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-windows-amd64.zip",
+              "size": 3985381,
+              "sha256": "47beb477311349c715f1d431a21ba1837de21839570f50ceacf66b50a2df3ad7"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyCD/releases/download/v0.4.0/wittycd-0.4.0-windows-arm64.zip",
+              "size": 3562417,
+              "sha256": "f54ca67e9f3b8b4b0682025a7bbfa26a6e1f1087046ac544a7191817ebee0555"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittycd-identify",
+                "title": "Find this album"
+              }
+            ],
+            "sources": 1
+          },
+          "integration": {
+            "routes": 2,
+            "screens": [
+              "/cd/:id"
+            ]
+          }
+        },
         {
           "version": "0.3.4",
           "delivery": "helper",
@@ -714,6 +873,31 @@
       "stays": "The Reader page and the host it provides, and how the server takes a book apart.",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.\n\n### Changed and fixed\n\n- **The Scroll layout works with a keyboard and a TV remote** (#19): Down and Up move a little, Page Down, Page Up, space and a remote's Channel buttons most of a screen, Home and End to the ends. The strip takes the keys as soon as it shows, and presses in quick succession add up instead of cutting each other short.\n- **A page the server can't read says so,** with Try again, instead of a blank screen and a turning circle (#19). A comic with no pages at all says so, with Close.\n- **Channel up and down turn pages** in the Page and Spread layouts too.\n- **The arrows don't turn pages behind the Reading settings,** so a remote can move through the settings.\n- **In TV mode** the close button's tooltip doesn't name the Esc key.\n- **Scrolling a long strip does less work:** where the reader is is worked out at most once a frame, not on every scroll event.\n\n### Developer notes\n\n- `stripKeys.ts` (`stripMove`) maps a key to how far the strip moves; tested in `stripKeys.test.mjs`, now part of `npm test` (with `--experimental-strip-types` for Node 22).\n> @wittywilla/wittycomics@0.4.3 test\n> node sdui/kit/write-sdui.mjs --check sdui.json && node --experimental-strip-types --test scripts/test-web.mjs stripKeys.test.mjs\n\nwrite-sdui: sdui.json is fine for wittycomics\n✔ integration.json is this module of API 5 (1.4ms)\n✔ register() hands over a reader for each format integration.json claims (101.6096ms)\n✔ down and up move by a little, page keys and space by most of a screen (6.1502ms)\n✔ a remote's channel keys turn a screen too, Home and End go to the ends (2.6027ms)\n✔ left, right and other keys are not the strip's (0.3292ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 575.6276 (with  for Node 22).",
+          "sums": "https://github.com/wittywilla/WittyComics/releases/download/v0.5.0/wittycomics-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyComics/releases/download/v0.5.0/wittycomics-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyComics/releases/download/v0.5.0/wittycomics-0.5.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyComics/releases/download/v0.5.0/wittycomics-0.5.0-web.tar.gz",
+              "size": 22301,
+              "sha256": "70638389a76f3f4cc242481345a4b35f686cc3dcb9c2987e132d33fbd75879e3"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "settings": true
+          },
+          "integration": {}
+        },
+        {
           "version": "0.4.3",
           "delivery": "web",
           "api": 5,
@@ -785,6 +969,107 @@
       "updates": "All of it: connecting to PCs, pairing, the streams, its settings, and its screens in the web app and on every app (Game PCs).",
       "stays": "Nothing: your PCs, pairings and keys are WittyCouch's own, in its data folder.",
       "versions": [
+        {
+          "version": "0.5.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "programs",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.",
+          "sums": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-darwin-amd64.tar.gz",
+              "size": 7739065,
+              "sha256": "7e5c3e769e285179e5121a3976f012deae2785b82aaf112c45dddc58d5706b91"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-darwin-arm64.tar.gz",
+              "size": 7196095,
+              "sha256": "5a7f1db5d97c473f1eae2f771779ea0d89a62031be4567aea4c94415a8fdf2cd"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-freebsd-amd64.tar.gz",
+              "size": 7587501,
+              "sha256": "22649d958a2bb067ce93315e0972a23ebdda1d92dcdce2119f88a978106d139d"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-freebsd-arm64.tar.gz",
+              "size": 6914286,
+              "sha256": "2dbeb9debc2b458c5cf33d1742c56819efbd1e2b02b2dfeae0db44caa013e070"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-linux-386.tar.gz",
+              "size": 7316143,
+              "sha256": "f7893821833f46cb249c642819c8a9e5c9cf3b82256c2083a2da3be4ec9abfd1"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-linux-amd64.tar.gz",
+              "size": 7726874,
+              "sha256": "2f8d9cf56e609d46c6bfdfa61e2c6cea21d06702c841ce0260d67a9dde09620c"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-linux-armv7.tar.gz",
+              "size": 7326054,
+              "sha256": "fff0f16f8d09584df8b07f8c6ab2e733532f495d908a42b69362e6cf04465c8d"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-linux-arm64.tar.gz",
+              "size": 7042275,
+              "sha256": "e30d3379b82800181f4f305d8da1812b189065b52ebf3b14060bbe0baccef788"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-windows-amd64.zip",
+              "size": 7829923,
+              "sha256": "9a74fd82cb7af6e112dc024c3046bc544074d4c68b866868fbdd85651f8183f0"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouch/releases/download/v0.5.0/wittycouch-0.5.0-windows-arm64.zip",
+              "size": 7049259,
+              "sha256": "0571dc8cb602dc131e1a4a6f850adf6d1e1e71db128979c8d81fcc7d230b131a"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittycouch",
+                "title": "Game PCs"
+              },
+              {
+                "id": "wittycouch-host",
+                "title": "{title}"
+              }
+            ],
+            "navigation": [
+              "Game PCs"
+            ],
+            "settings": true,
+            "sources": 4
+          },
+          "integration": {
+            "routes": 12,
+            "screens": [
+              "/couch",
+              "/couch/:id",
+              "/couch/:id/play/:app"
+            ],
+            "settings": [
+              "Game PCs"
+            ],
+            "data": true,
+            "feature": "games"
+          }
+        },
         {
           "version": "0.4.4",
           "delivery": "helper",
@@ -1105,6 +1390,49 @@
       "group": "games",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "program",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.",
+          "sums": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-darwin-amd64.tar.gz",
+              "size": 140168,
+              "sha256": "fa8a93dcbf73c497450be7c324767e09d9695c1dc6f5e245f4b16b9b98262a24"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-darwin-arm64.tar.gz",
+              "size": 123137,
+              "sha256": "6412343944b86640e609b428fcefbccb4c8f26781c55ab2051545d8feca57cb4"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-linux-amd64.tar.gz",
+              "size": 190340,
+              "sha256": "719ccbc754d8c79c0ab79dd5c866b15d50b22eef6d2ef7416c35879dda6928e4"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-linux-arm64.tar.gz",
+              "size": 188594,
+              "sha256": "4a5b1fe8fd1a608b2c454b481bc0b89acf3ec51ce9c16f90f09a4df512f5530c"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyCouchHost/releases/download/v0.5.0/wittycouchhost-0.5.0-windows-amd64.zip",
+              "size": 198854,
+              "sha256": "b0ca5e89de872821ee9d26ba29437ddd9f93e4e90d231eadbfaba5c2b3e5aaa2"
+            }
+          },
+          "status": "stable",
+          "ui": {},
+          "integration": {}
+        },
+        {
           "version": "0.4.0",
           "delivery": "program",
           "api": 5,
@@ -1168,6 +1496,33 @@
       "updates": "The disc player in the web app, Settings' DVDs and Blu-rays, and a disc's own tools (Disc settings, names of its titles and scenes). The library reaches a server inside WittyDVD and WittyBluray.",
       "stays": "The disc sessions the player opens, the streams and the refusal of encrypted discs stay with the server, on purpose; so do the settings themselves, which the server's sessions read.",
       "versions": [
+        {
+          "version": "0.4.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.3.x line.\n\n### Changed and fixed\n\n- **The old \"show the remote for discs\" switch is gone** (#24). Whether the remote shows is the viewing settings' choice, the same for every video; a browser that had only the old switch on shows the remote again once it is turned on there.\n\n### Developer notes\n\n- `DvdPlayer` no longer reads `wms.remote.dvd` and gives `useViewPrefs` no default for the remote. 0.9.0 keeps nothing for settings from before it, so the old key is not moved either.",
+          "sums": "https://github.com/wittywilla/WittyDisc/releases/download/v0.4.0/wittydisc-0.4.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyDisc/releases/download/v0.4.0/wittydisc-0.4.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyDisc/releases/download/v0.4.0/wittydisc-0.4.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyDisc/releases/download/v0.4.0/wittydisc-0.4.0-web.tar.gz",
+              "size": 412891,
+              "sha256": "a627f6c121f7c1d964f3d621bde73f3dd938a70df3052bbe465cdb8b9098affc"
+            }
+          },
+          "status": "stable",
+          "ui": {},
+          "integration": {
+            "settings": [
+              "DVDs and Blu-rays"
+            ]
+          }
+        },
         {
           "version": "0.3.6",
           "delivery": "web",
@@ -1328,6 +1683,83 @@
       "updates": "All of the engine: the disc's structure, menus, buttons and commands, where its video lies, and subtitles; and a DVD's page: its sections in every app, why a title is the film, and the names given to its titles and chapters, kept in its own database.",
       "stays": "The session code that turns steps into streams stays with the server, as does refusing encrypted discs and checking what the engine says, on purpose. Which title is a disc's film, and an administrator's choice of another, are kept with the server's copy of the disc.",
       "versions": [
+        {
+          "version": "0.6.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.5.x line.",
+          "sums": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-darwin-amd64.tar.gz",
+              "size": 6007244,
+              "sha256": "6409c52b7952ab32134867e394486a50c70e835f523737126b7cc75429b239e7"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-darwin-arm64.tar.gz",
+              "size": 5600514,
+              "sha256": "67e48fd288f67de791fc217f233b3613618664fa6d2e25170e8633f08bc4753c"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-freebsd-amd64.tar.gz",
+              "size": 5879354,
+              "sha256": "a08bf430acb6df5f73de38794d0b27a95e21052e75c94f03a43ec827054a347c"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-freebsd-arm64.tar.gz",
+              "size": 5366834,
+              "sha256": "f3b2992e51c17ce62ec7840be436646f41a76876f25ccfe473624407b078d321"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-linux-386.tar.gz",
+              "size": 5726791,
+              "sha256": "55e28247782399d04a0e8755a1631d0480c5d79a411c45aec37b69b69bb3481f"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-linux-amd64.tar.gz",
+              "size": 6005671,
+              "sha256": "8f7428a761861f491f2eb259deff599abcd6b6ac7621c72e9edfecfb83810fd9"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-linux-armv7.tar.gz",
+              "size": 5744131,
+              "sha256": "52846bd7920121a13a6ab3807d63a05cd766137458c1f4d2d02722fe5e3bd923"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-linux-arm64.tar.gz",
+              "size": 5480730,
+              "sha256": "6639ed6515939340f9e29b72448faf95c2e55f43e20946532ec0788bf2ca9b47"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-windows-amd64.zip",
+              "size": 6087895,
+              "sha256": "dd988cd7d844b28ba4cedd52d566695bddf3d9542fdb02f75bc646bb4375fa91"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyDVD/releases/download/v0.6.0/wittydvd-0.6.0-windows-arm64.zip",
+              "size": 5498083,
+              "sha256": "614679c14e4db5e192ba9af4bab9f00373f488c3d958238c4c6176d951399e31"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "sources": 9,
+            "inserts": 9
+          },
+          "integration": {
+            "routes": 5,
+            "data": true
+          }
+        },
         {
           "version": "0.5.3",
           "delivery": "helper",
@@ -1660,6 +2092,31 @@
       "stays": "The Reader page and the host it provides, and how the server takes a book apart.",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.\n\n### Changed and fixed\n\n- **An open panel keeps its keys** (#23): with the contents, search, notes, a definition or a selection's menu open, the arrows, space and page keys no longer move the pages behind it, so a TV remote can move through the panel.\n- **A TV remote's Channel up and down turn pages** (#23).\n- **The page shows a focus ring** when Tab reaches it, so a keyboard reader can see where they are (#25).\n\n### Developer notes\n\n- `turnKeys.ts` says which key moves the pages, and none while a panel is open; tested in `turnKeys.test.mjs`, now part of `npm test` (with `--experimental-strip-types` for Node 22).",
+          "sums": "https://github.com/wittywilla/WittyEbook/releases/download/v0.5.0/wittyebook-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyEbook/releases/download/v0.5.0/wittyebook-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyEbook/releases/download/v0.5.0/wittyebook-0.5.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyEbook/releases/download/v0.5.0/wittyebook-0.5.0-web.tar.gz",
+              "size": 38751,
+              "sha256": "c873b496d29aa4243ce1daa4fb24a0bcc7e249766673c67374c9e98cbaebf65c"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "settings": true
+          },
+          "integration": {}
+        },
+        {
           "version": "0.4.3",
           "delivery": "web",
           "api": 5,
@@ -1730,6 +2187,48 @@
       "stays": "The Reader page and the host it provides, and how the server takes a book apart.",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.\n\n### Changed and fixed\n\n- **A reader's panel takes focus when it opens, and gives it back when it closes** (#16), in every reader that uses WittyInk: Contents starts on the chapter being read, the display settings on the choice in use, Search on its box; closing any of them (Search too, which used to drop focus to the page) returns to the button that opened it. A keyboard or TV remote never has to find its way into the panel or back.\n- **In TV mode** the panel's close button doesn't name the Esc key.\n- **Colour meanings saved by the first e-reader release are no longer read** (#18): only this reader's own saved meanings and the profile's settings count.\n- **The page slider shows a focus ring** when it is reached with Tab or a remote, like every other control (#20). Before, only its thumb glowed faintly. On a TV it is a 48-high target, like every control there.\n\n### Developer notes\n\n- `focus.ts` (`panelFocus`) picks what a panel focuses; tested in `tests/focus.test.mjs`. `Sheet` records who opened it while it first draws, since a field in it may take focus before effects run.",
+          "sums": "https://github.com/wittywilla/WittyInk/releases/download/v0.5.0/wittyink-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyInk/releases/download/v0.5.0/wittyink-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyInk/releases/download/v0.5.0/wittyink-0.5.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyInk/releases/download/v0.5.0/wittyink-0.5.0-web.tar.gz",
+              "size": 50949,
+              "sha256": "6a56ac8f30e0e8189f0752f0567d70830d6d400f36741e770e5d00f72b231cbe"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyink-library",
+                "title": "{library}"
+              },
+              {
+                "id": "wittyink-books",
+                "title": "Books"
+              },
+              {
+                "id": "wittyink-book",
+                "title": "{title}"
+              }
+            ],
+            "navigation": [
+              "Books"
+            ],
+            "settings": true
+          },
+          "integration": {}
+        },
+        {
           "version": "0.4.1",
           "delivery": "web",
           "api": 5,
@@ -1791,6 +2290,163 @@
       "updates": "Finding drives and usual folders, listing what is in a folder, the folder window in the web app, and the Server folders page every app draws, a TV's included.",
       "stays": "The server's folder route (GET /api/fs), its checks of what this module answers, naming what kind of media each file is, the folders already in your libraries, and typing a folder's path when this module isn't there.",
       "versions": [
+        {
+          "version": "0.5.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.",
+          "sums": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-darwin-amd64.tar.gz",
+              "size": 1916715,
+              "sha256": "0e4f372d4927200cb3e094f5d690fa9893e7f1829a90798e738100049653e30a"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-darwin-arm64.tar.gz",
+              "size": 1768611,
+              "sha256": "f071db0e5edbd39b13f3175fed1cbaebf8ac39042218710773714dd6b5e07e4a"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-freebsd-amd64.tar.gz",
+              "size": 1878820,
+              "sha256": "3e17bee78850ca79fdd54d9638600d1e570410c09a6d8cd942c968953c60253a"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-freebsd-arm64.tar.gz",
+              "size": 1689197,
+              "sha256": "719c02d56277f56d5270456b95cb26d8a499416d3f99d9e3f722d9a45aaf5dd3"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-linux-386.tar.gz",
+              "size": 1805478,
+              "sha256": "eba59cf2b48c4b546e061db969bba5296871c5b80c684d3ca93e540137aff19f"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-linux-amd64.tar.gz",
+              "size": 1898627,
+              "sha256": "fefbbb6c5708e44ddac37441e26aac1894681aef0e69c06c8b87e0608f9b2b8e"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-linux-armv7.tar.gz",
+              "size": 1840213,
+              "sha256": "2feb3988ec7612562ade114edf0da54d3679bb78d3344f5993334365cec7c00d"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-linux-arm64.tar.gz",
+              "size": 1707720,
+              "sha256": "022e3ee15f393b5158dfe36deca8e67ee8f77dc14ce3cf69d160ac1f8687b5eb"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-windows-amd64.zip",
+              "size": 1981678,
+              "sha256": "358b606bb3c6d888740918c3daab0750fca808ce4158bb50a46e30f3305d886c"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.5.0/wittyintegratedfilebrowser-0.5.0-windows-arm64.zip",
+              "size": 1770443,
+              "sha256": "5aef0ef086789bc36a7a3f7753b4fa533eb73fe5a233a8cfdfccfe1a1c26607e"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyintegratedfilebrowser",
+                "title": "Server folders"
+              }
+            ],
+            "navigation": [
+              "Server folders"
+            ],
+            "sources": 2
+          },
+          "integration": {}
+        },
+        {
+          "version": "0.4.4",
+          "delivery": "helper",
+          "api": 5,
+          "minServer": "0.8.0-alpha",
+          "maxServer": "0.8.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "- **Security: Server folders refuses another machine's folder however the path is written.** Some ways of writing such a path weren't recognised, so the server could be asked to open a share on another machine with its own account. Every form is refused now.",
+          "sums": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-darwin-amd64.tar.gz",
+              "size": 1903104,
+              "sha256": "7f38ff328cebf0f35da9434f9a4f38d42a419e07b303a553a308e02c747f114f"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-darwin-arm64.tar.gz",
+              "size": 1755663,
+              "sha256": "bafdb9b56e78073643db343598dfac0f7f323d97bd1e5f93b0bd37ac66a8055e"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-freebsd-amd64.tar.gz",
+              "size": 1866855,
+              "sha256": "a1bcb496f7d2b85de2715ee81ec6dc6f0cf88a69185f88cc93799a23c4011359"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-freebsd-arm64.tar.gz",
+              "size": 1678364,
+              "sha256": "c741d29a9ff1687136716603de60ff156e693d513a70870c223b51ee2875427c"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-linux-386.tar.gz",
+              "size": 1793903,
+              "sha256": "636300fc710ec9d06f71cd902accc7ba07dada0a660d3e4a85173261ce8a9e6d"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-linux-amd64.tar.gz",
+              "size": 1885652,
+              "sha256": "2610613f694893e800653356be5628c4d40adc9bcecd6a655c1b45307400fd2c"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-linux-armv7.tar.gz",
+              "size": 1826483,
+              "sha256": "864a39e867adf24a98344f894db4b6e6217332493a7c559d06276639c93984a6"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-linux-arm64.tar.gz",
+              "size": 1697765,
+              "sha256": "66306976eea9f98256e8ae06331b9c4b52fa8b76eae44fd8beacf4f85d893adb"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-windows-amd64.zip",
+              "size": 1969566,
+              "sha256": "2dd9763db71318abfeb6915785644d007b9fbf35187fe75fc567ea16e7a2907e"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyIntegratedFileBrowser/releases/download/v0.4.4/wittyintegratedfilebrowser-0.4.4-windows-arm64.zip",
+              "size": 1758767,
+              "sha256": "969db4da74f11952051802ae676932fea5bd7f83dce6279c559021d96722b0ee"
+            }
+          },
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyintegratedfilebrowser",
+                "title": "Server folders"
+              }
+            ],
+            "navigation": [
+              "Server folders"
+            ],
+            "sources": 2
+          },
+          "integration": {}
+        },
         {
           "version": "0.4.3",
           "delivery": "helper",
@@ -2073,6 +2729,31 @@
       "stays": "pdf.js and its worker, which do the actual reading, stay with the app so it isn't carried twice.",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.\n\n### Changed and fixed\n\n- **An open panel keeps its keys** (#24): with the contents, search, notes, a definition or a selection's menu open, the arrows, space and page keys no longer move the pages behind it, so a TV remote can move through the panel.\n- **A TV remote's Channel up and down turn pages** (#24).\n\n### Developer notes\n\n- `pdfKeys.ts` says which key moves the pages, and none while a panel is open; tested in `pdfKeys.test.mjs`, now part of `npm test` (with `--experimental-strip-types` for Node 22).",
+          "sums": "https://github.com/wittywilla/WittyPDF/releases/download/v0.5.0/wittypdf-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyPDF/releases/download/v0.5.0/wittypdf-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyPDF/releases/download/v0.5.0/wittypdf-0.5.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyPDF/releases/download/v0.5.0/wittypdf-0.5.0-web.tar.gz",
+              "size": 36756,
+              "sha256": "5a935b4dbcca8fa672e71ce21d363fe2c1b335d11e8047ee6f30ff2d897e5fdb"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "settings": true
+          },
+          "integration": {}
+        },
+        {
           "version": "0.4.5",
           "delivery": "web",
           "api": 5,
@@ -2192,6 +2873,108 @@
       "updates": "All of it: reading EXIF, picture sizes and RAW previews; albums; the photo map's settings; and its screens, in the web app and on every app (timeline, albums, map).",
       "stays": "Scanning photo libraries and keeping what EXIF says, the pictures themselves, uploads and share links stay the server's.",
       "versions": [
+        {
+          "version": "0.6.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.5.x line.\n\n### Changed and fixed\n\n- **Opening a photo shows the photo.** The viewer asked for the full-size picture at an address the server doesn't know when the web app is signed in on the server's own address, so only the picture's name showed (#27).\n- **Nothing draws over the photo viewer.** The server's top bar was drawn over it; the viewer now covers the whole window at every size (#27).\n- **In TV mode the viewer's buttons don't name computer keys** in their tooltips, and the picture's spoken label speaks of the remote's OK button.\n- **A page that can't load says so,** with Try again, instead of saying there are no pictures, albums or folders. A month of the timeline that didn't arrive is asked for again when it scrolls back into view, instead of staying blank.\n- **Empty pages say what to do:** no favorites, no albums, an empty album or folder, and a search with no results each have their own words.\n- **Made for 0.9 servers:** the selection bar and \"Jump to a year\" use the bar height the server measures, with no fallback for older servers (#26).\n\n### Developer notes\n\n- `photoUrls.ts`: `fullPhoto()` builds the full picture's address with the app's `mediaUrlQ`, instead of the app's `photoFull`, which adds `&v=` to an address with no `?` when there's no token in it (filed for the server). Tested in `photoUrls.test.mjs`.\n- `PhotoViewer.tsx` renders into `document.body` with `createPortal` (react-dom is shared with modules): the app's `main.content` is a size container, which stacks a fixed child under the top bar.",
+          "sums": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-darwin-amd64.tar.gz",
+              "size": 5814110,
+              "sha256": "6a6bdc22d18b793a3bf95b784d4d07d1787de26c9b320a243478fbca64e010f7"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-darwin-arm64.tar.gz",
+              "size": 5429696,
+              "sha256": "99baa51764b5e578158ea3fa644497717ef6c7721dbc06d8b85d984ef9dfaebb"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-freebsd-amd64.tar.gz",
+              "size": 5699131,
+              "sha256": "1c66b9395a276448f9156269ec17263d02266376e13511fb45b1d8cc793f359b"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-freebsd-arm64.tar.gz",
+              "size": 5205482,
+              "sha256": "dc5a897c14c53514bfe11bd82dfba8d695a3d9712e0b99ab65c77277af010112"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-linux-386.tar.gz",
+              "size": 5550202,
+              "sha256": "0ac0750f258ae7a96129cb6dca66b0eb2417244201f2e19e6c8cca62f583d93f"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-linux-amd64.tar.gz",
+              "size": 5820876,
+              "sha256": "393098e24dccff95eec859f334a7475605b1df0734c014b5724a584f6621539c"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-linux-armv7.tar.gz",
+              "size": 5571121,
+              "sha256": "18b923fcd67cecc19c431510027454ac79be42966e84fcba6def959358a65ae3"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-linux-arm64.tar.gz",
+              "size": 5323153,
+              "sha256": "9fa1ae1947feded3ac767984fc75db150bb3d6426bdde6b67360e529d89e9ee6"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-windows-amd64.zip",
+              "size": 5910211,
+              "sha256": "13082fd02e34f70b69062a690f6960077fd0107b94c34c739e4224dc35942e07"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyPhotos/releases/download/v0.6.0/wittyphotos-0.6.0-windows-arm64.zip",
+              "size": 5338086,
+              "sha256": "a1d7ff1c68946b365b9c3d6e2408c7cc2a0de8e04b2a8c27ed07277aba86644f"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyphotos-library",
+                "title": "{library}"
+              },
+              {
+                "id": "wittyphotos",
+                "title": "Photos"
+              },
+              {
+                "id": "wittyphotos-albums",
+                "title": "{title}"
+              },
+              {
+                "id": "wittyphotos-album",
+                "title": "{title}"
+              }
+            ],
+            "navigation": [
+              "Photos"
+            ],
+            "settings": true,
+            "sources": 2
+          },
+          "integration": {
+            "routes": 4,
+            "screens": [
+              "/photos/library/:id"
+            ],
+            "data": true
+          }
+        },
         {
           "version": "0.5.6",
           "delivery": "helper",
@@ -2725,6 +3508,329 @@
       "updates": "All of it: the console tables, the game runner, streaming, controllers, the player, and every WittyPlay screen in the web app (its frame, pages, game pictures and settings).",
       "stays": "The games library, its metadata and where saves are kept stay with the server.",
       "versions": [
+        {
+          "version": "0.8.1",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "programs",
+            "devices",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Games stream over WebRTC in Docker with only a UDP port published.** With the server in a container on its own network, WebRTC used to need the server's address typed into Settings, Games, and fell back to the slower WebSocket without it. It now offers the address the device reached the server by. Publish the UDP port at the same number as Settings, Games, UDP port for WebRTC; an address typed there still comes first. A server reached by a name rather than an address still uses the WebSocket.\n\n### What's changed\n\n- **A game's stream is refused unless it came through the server.** The check on a browser's stream now requires the address the server says it was reached by, which every 0.9 server sends, and no longer falls back to the helper's own address.\n- **Old GameCube console names are moved once.** Games, controls and settings kept under `custom-gamecube` or `custom-ngc` (names from old documentation) are moved to `gc`, and those names are no longer read.\n- **A gamepad's buttons are only ever a controller profile's.** The map that was once saved under a controller's model name, from before profiles, is no longer read, saved or sent to apps, and any left in the data are deleted. Nothing has written one since profiles arrived.\n\n### What's fixed\n\n- **The example game name in Settings is a made-up one.** \"Game titles\" showed a commercial game's name in its three forms as its example. It's now an invented game: Witty no Daibouken, ウィッティの大冒険, Witty's Great Adventure. Two test fixtures named after commercial games are renamed too.\n- **Windows: a game is boxed in when the server's data is on another drive.** The game runner, and a standalone emulator, run at low integrity and may write only to their own folder, which is marked for that. Windows refused the mark wherever the account could change files but didn't have full control, which is most folders outside its own profile, such as a data folder on D:. The log said \"Access is denied\", and the game then ran with the account's full rights. WittyPlay now gives the account full control of that one folder, which its owner may always do, and marks it.\n- **Standalone emulators are encoded on the graphics card by default.** Their stream was encoded by the processor unless an administrator picked a card's encoder by name. \"Encode the picture with\" now comes as the graphics card when one works here, else the processor: on this machine's desktop it takes the first hardware encoder the server found working. If that encoder won't start, or stops as soon as it starts, the processor takes over for the rest of the game. In a container it stays the processor unless VA-API is chosen.\n- **Standalone emulators' diagnostics fit a server that runs them on its own desktop.** With \"Where they run\" set to This PC or This Mac, which is how Windows and macOS come, Diagnostics still looked for Docker and showed a red \"Docker: not answering\", said the graphics card was off, and left out the machine's size. It now checks the desktop itself, says emulators there draw with the machine's own graphics card, and leaves Docker and container images out.\n- **A Wii U, PlayStation 3, Xbox or Switch game no longer asks for a core.** Pressing Play on a game of a console that only a standalone emulator plays said \"No core is installed\", and the player offered to install one in Settings, where there is none to install. It now says what the game's page says: which kind of emulator it needs and where an administrator adds it.\n- **Small WonderSwan homebrew is listed.** A WonderSwan program of one 64 KB bank, as homebrew and test programs are built, was set aside for review as \"doesn't end the way a WonderSwan cartridge does\", because only 128 KB and up was looked at. It's now recognised by the same start-up jump at its end.\n- **PSP homebrew keeps its own name.** A program built with the open PSP kit carries the kit's stand-in game ID unless its author changed it, and that ID belongs to a real game. Two different homebrew programs were both listed under that game's name, with its details. On a memory-stick program that ID is now left out, so the program's own title stands.\n- **A second scan no longer renames games that an NFO named.** A game with a title from the NFO beside it kept that title on the first scan and lost it on the next: every such game went back to its file's name (\"µCity\" became \"ucity\"). The NFO's title was only passed on when it differed from the title the game already had, so once it had been applied it was left out, and the file's name took its place.\n- **On a touch screen of any width, what you press in WittyPlay is at least 44 pixels.** Sizes were chosen by the window's width, so a phone on its side or a tablet got a pointer's sizes: a 40px dock, 37px tabs (Recent, Classics, Consoles…), a 40px layout switch. A phone's bar buttons (help, full screen, Return) and the two buttons in a game's corner (the game menu, hide touch controls) were 40px too. They're 44 or more on any touch screen now; TV mode keeps its own larger sizes.\n- **A game's `.wittyplay` editor looks like the rest of the app.** Its text boxes, lists and multi-line boxes were the browser's own bare grey controls, 29px tall, and its colours named tokens that no longer exist. They're the app's own controls now, at the app's sizes, and the link back to the game is tall enough for a finger.\n- **Esc goes back, as WittyPlay's own tip says.** \"Press Esc (or Backspace) on a keyboard\" did nothing for Esc on the app's Games address, which shows WittyPlay's top page, or on any page further in (a console, a game, Settings); only Backspace worked. Esc now puts WittyPlay away from the Games address as it does from WittyPlay Online's own, and steps back a page everywhere else. A remote's Back or a controller's B on the Games address puts WittyPlay away too.\n- **Games drawn by the processor use the graphics card's encoder again.** The setting that says which hardware encoders may be used comes as \"auto\", meaning every one found working, and WittyPlay read that as a list of names with nothing in it. So only games drawn on the graphics card were encoded there, and a NES or Game Boy game was always encoded by the processor. \"auto\", and a setting nobody has saved, now mean every working hardware encoder; the processor's encoders remain the fallback.\n\n### Developer notes\n\n- `stream.Hello.Reached` is set by WittyPlay from `X-Witty-Reached` (`stream.ReachedIP`: a literal IP or \"\"), never by the device; `Manager.ModesAt(client, reached)` and `Config.offeredIPs`. Tests: `TestReachedIP`, `TestWebRTCBehindABridgeAtTheReachedAddress`, `TestNetworkingOffersTheReachedAddress` (a real peer's offer carries the address), `TestStreamOriginCheck`.\n- Store migration 8 moves the old console names; `TestOldGameCubeNamesBecomeGC`.\n- `stream`'s tests keep every socket on 127.0.0.1 (`loopbackSockets`, `loopbackPeer` in `stream/loopback_test.go`): a test peer left to itself opened a UDP socket on every network card, and Windows asked at each run whether `stream.test.exe` may pass the firewall.\n- `sandbox/lowlabel.Folder` labels a folder for both the runner (`stream/sandbox_windows.go`) and the emulators (`sandbox/host`); `TestFolderLabelsWhereTheAccountOnlyHasModify`.\n- `emulatorEncoder` (`rpc/docker_host.go`), `Manager.SwitchedOnEncoders`, `endedAtOnce` and `processorEncodes` (`sandbox/host`); `TestAnEmulatorsStreamUsesTheGraphicsCardFirst`, `TestAGraphicsCardsEncoderThatEndsAtOnceGivesWayToTheProcessor`.\n- `Diagnostics` has a `RuntimeHost` case; `TestDiagnosticsOnThisMachinesDesktop`.\n- `noCoreBody` answers `needEmulator` with `StandaloneWords` for a console with no cores; `explain` in `web/words.ts` has the case; `TestPlayRefusals`, `logic.test.mjs`.\n- `gameid.CheckFor(\"ws\")` takes 64 KB; `TestCheckForTakesAOneBankWonderSwanProgram`.\n- `applySFO` drops `DISC_ID` `UCJS10041` when `CATEGORY` is `MG`; `fixture.PBP`, `TestAPSPKitProgramIsntTheGameItsStandInIDNames`.\n- `localGameFields` gives an NFO's title on every scan; `TestARescanKeepsTheTitleAnNFOGave`.\n- Store migration 9 deletes `wittyplay_controls` rows of kind `gamepad`; `saved.gamepad` is gone from `GET /consoles/{console}/controls` and `PUT` refuses that kind; `TestOldGamepadMapsGo`.\n- `@media (pointer: coarse)` blocks at the end of `playChrome.css` and `play.css`; `hostcss.test.mjs` checks them.\n- `PlayGameFile.tsx` uses `.input` and `.select`; `playgamefile.css` uses `--fg-2`, `--elev-1-fill`, `--danger`, `--accent` with no fallbacks.\n- `isPlayTop('/games')`, `backKeyDoes` (`web/app/shell/playPaths.ts`); `web/playPaths.test.mjs`.\n- `switchedOnEncoders` (`api/decide.go`) reads the `hwEncoders` setting; `TestHardwareEncodersAreOnUntilTurnedOff`.",
+          "sums": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-darwin-amd64.tar.gz",
+              "size": 13559000,
+              "sha256": "145eb44a26be2edbc6d014692a28fa880e783a682f56af905e4836bd67a75887"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-darwin-arm64.tar.gz",
+              "size": 12721453,
+              "sha256": "556d7f60b60ee0023977bd74fae4025be513199df695424b78add0f303d7ec57"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-freebsd-amd64.tar.gz",
+              "size": 13206606,
+              "sha256": "934c67c92e7d811ff805c38a7bfbfa3b2a0bf8a88fae8d8d6b185e83bd2a7399"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-freebsd-arm64.tar.gz",
+              "size": 12118175,
+              "sha256": "a6cb10c56303751a2b352c7cf04c10d9d5d9004b2bcb7e99b39fd0ea6b2d403b"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-linux-386.tar.gz",
+              "size": 12655649,
+              "sha256": "f90b503fe3a0016a4ab39697205d178bfe848aee24bc21a4c29c1985576f02e9"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-linux-amd64.tar.gz",
+              "size": 13432508,
+              "sha256": "d67c50b3a118300ddc4350a59b492a951780838821019cf4241faddc95c9ea06"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-linux-armv7.tar.gz",
+              "size": 12703825,
+              "sha256": "176b852012dfe0339d0b761754ca8d369777a25305dd69a2d6a8abf02c38c5a5"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-linux-arm64.tar.gz",
+              "size": 12321838,
+              "sha256": "94f1b3e907d3db468b110e0e9fbc92085952fc428f8a3eedc2310d88643dc928"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-windows-amd64.zip",
+              "size": 13705773,
+              "sha256": "48ea6b15a8f420bca32a3796765141db03b8b25b1cf93b10435d21c0e58597ec"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.8.1/wittyplay-0.8.1-windows-arm64.zip",
+              "size": 12444244,
+              "sha256": "686894c60ec09d6d1b539386cbd9896d48973779c2e470df4fc4d302d12cf93e"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyplay",
+                "title": "What this server plays"
+              },
+              {
+                "id": "wittyplay-online",
+                "title": "WittyPlay Online"
+              },
+              {
+                "id": "wittyplay-controllers",
+                "title": "Controllers"
+              },
+              {
+                "id": "wittyplay-library",
+                "title": "{library}"
+              },
+              {
+                "id": "wittyplay-settings",
+                "title": "Settings"
+              },
+              {
+                "id": "wittyplay-store",
+                "title": "Cores & emulators"
+              },
+              {
+                "id": "wittyplay-store-console",
+                "title": "{title}"
+              },
+              {
+                "id": "wittyplay-setup",
+                "title": "Set up games"
+              },
+              {
+                "id": "wittyplay-quick",
+                "title": "Menu"
+              },
+              {
+                "id": "wittyplay-room",
+                "title": "Your room"
+              },
+              {
+                "id": "wittyplay-memory",
+                "title": "Memory"
+              },
+              {
+                "id": "wittyplay-keep",
+                "title": "Keep this screenshot"
+              },
+              {
+                "id": "wittyplay-privacy",
+                "title": "Friends and what you play"
+              },
+              {
+                "id": "wittyplay-kids",
+                "title": "Friends"
+              }
+            ],
+            "navigation": [
+              "Games"
+            ],
+            "settings": true,
+            "sources": 19,
+            "inserts": 2
+          },
+          "integration": {
+            "routes": 141,
+            "screens": [
+              "/wittyplay/*",
+              "/page/wittyplay",
+              "/page/wittyplay-*",
+              "/games",
+              "/game/:id",
+              "/controllers",
+              "/games/library/:id",
+              "/games/game/:id",
+              "/big/*"
+            ],
+            "settings": [
+              "Games & emulators",
+              "Game metadata",
+              "My game settings"
+            ],
+            "data": true,
+            "feature": "games",
+            "scans": [
+              "games"
+            ]
+          }
+        },
+        {
+          "version": "0.7.24",
+          "delivery": "helper",
+          "api": 5,
+          "minServer": "0.8.0-alpha",
+          "maxServer": "0.8.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "programs",
+            "devices",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's fixed\n\n- **A console opens the library its games are in.** With two games libraries, the Consoles page's Browse games (and a second click or Enter on a console) opened the first games library for every console, so a console whose games were all in the second opened one with none of them. It now opens the library kept for that console, else the one holding the most of its games, as the Consoles row on WittyPlay's home already did.\n\n### Developer notes\n\n- `GET /games/consoles` (without `?library`) gives each console a `library`: the games library its games open in (`consoleHomes`, which the Consoles row's `libraryConsoles` now shares). `libraryFor(libs, console, home)` in web/app/shell/playPaths.ts takes it first, and falls back as before for an older module answer or a library the person can't see.\n- Tests: `TestConsoleOpensTheLibraryWithItsGames` (two libraries for every console, one kept for a console, ties), and web/libraryFor.test.mjs.",
+          "sums": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-darwin-amd64.tar.gz",
+              "size": 13534182,
+              "sha256": "214bb20398d5284b8c974b16109a87d47073367f205eb7bb06e427cd16533a4a"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-darwin-arm64.tar.gz",
+              "size": 12709913,
+              "sha256": "414ac5adbcc0647fb17d02f53f39106a591ea33ff87984b0e783a1108f9efe57"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-freebsd-amd64.tar.gz",
+              "size": 13184968,
+              "sha256": "32761d3eeff1368d52be67f6a9e942890e735dfc48efe0ec8f529bd7448fd72a"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-freebsd-arm64.tar.gz",
+              "size": 12108095,
+              "sha256": "29ae4272bb04eaf650c7cd39456fd89f5a98b5fbc241fe76ea866e8834000c05"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-linux-386.tar.gz",
+              "size": 12659034,
+              "sha256": "c4b6a879ec37d59031403042ea190d9b291ed7ab0189aa90e8cd8e0f5881d8f8"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-linux-amd64.tar.gz",
+              "size": 13410855,
+              "sha256": "9ea972ee25d95ca45c71861b0dcbc487df9dd5cb4462baaa6b0e70d8be26214d"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-linux-armv7.tar.gz",
+              "size": 12669128,
+              "sha256": "169522608cb85c0fdbfe93e961e1560c5408e36406ff44ac2e7416da55be5ee4"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-linux-arm64.tar.gz",
+              "size": 12307344,
+              "sha256": "bbce44afcd365770652107874ebae94bb3dbbbfeb3c6b8875a3718f219fd7dfe"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-windows-amd64.zip",
+              "size": 13711806,
+              "sha256": "e39496f18ed9a4261715b6a96e89db5433b7c7a35f325ace5defeb3caaa6c6ec"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyPlay/releases/download/v0.7.24/wittyplay-0.7.24-windows-arm64.zip",
+              "size": 12404400,
+              "sha256": "62e5fcd420672733606ede68b46ac72d80b501c5490c2d98f7a88b820b7f43ec"
+            }
+          },
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyplay",
+                "title": "What this server plays"
+              },
+              {
+                "id": "wittyplay-online",
+                "title": "WittyPlay Online"
+              },
+              {
+                "id": "wittyplay-controllers",
+                "title": "Controllers"
+              },
+              {
+                "id": "wittyplay-library",
+                "title": "{library}"
+              },
+              {
+                "id": "wittyplay-settings",
+                "title": "Settings"
+              },
+              {
+                "id": "wittyplay-store",
+                "title": "Cores & emulators"
+              },
+              {
+                "id": "wittyplay-store-console",
+                "title": "{title}"
+              },
+              {
+                "id": "wittyplay-setup",
+                "title": "Set up games"
+              },
+              {
+                "id": "wittyplay-quick",
+                "title": "Menu"
+              },
+              {
+                "id": "wittyplay-room",
+                "title": "Your room"
+              },
+              {
+                "id": "wittyplay-memory",
+                "title": "Memory"
+              },
+              {
+                "id": "wittyplay-keep",
+                "title": "Keep this screenshot"
+              },
+              {
+                "id": "wittyplay-privacy",
+                "title": "Friends and what you play"
+              },
+              {
+                "id": "wittyplay-kids",
+                "title": "Friends"
+              }
+            ],
+            "navigation": [
+              "Games"
+            ],
+            "settings": true,
+            "sources": 19,
+            "inserts": 2
+          },
+          "integration": {
+            "routes": 141,
+            "screens": [
+              "/wittyplay/*",
+              "/page/wittyplay",
+              "/page/wittyplay-*",
+              "/games",
+              "/game/:id",
+              "/controllers",
+              "/games/library/:id",
+              "/games/game/:id",
+              "/big/*"
+            ],
+            "settings": [
+              "Games & emulators",
+              "Game metadata",
+              "My game settings"
+            ],
+            "data": true,
+            "feature": "games",
+            "scans": [
+              "games"
+            ]
+          }
+        },
         {
           "version": "0.7.23",
           "delivery": "helper",
@@ -4686,6 +5792,109 @@
       "stays": "A rig's games library and its games stay ordinary libraries and items of the server's, so every access rule applies to them.",
       "versions": [
         {
+          "version": "0.5.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "programs",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.",
+          "sums": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-darwin-amd64.tar.gz",
+              "size": 7781948,
+              "sha256": "b76ef5e30afe7ea4ee53b08b11c121a154417504e7a2afdd3c4935d33c9293ee"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-darwin-arm64.tar.gz",
+              "size": 7248565,
+              "sha256": "0ec070d5fefecf8b9576a648ead4a4fa7afeb55e1e8f91fbfd527adc3b1af4dd"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-freebsd-amd64.tar.gz",
+              "size": 7633237,
+              "sha256": "1168c67cda28fb385e3bd553fb5c9f6132c3dcbedbd30806a314bc3efe246a57"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-freebsd-arm64.tar.gz",
+              "size": 6949287,
+              "sha256": "29c77451aa6ecde962bfd11819ed9f22a655f24cceb3e2ed7e2503c84b535921"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-linux-386.tar.gz",
+              "size": 7352173,
+              "sha256": "2d8dcf13bf70cca66abdaa4ff6eac7021819cc79c48c644071f6caef174aff65"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-linux-amd64.tar.gz",
+              "size": 7769071,
+              "sha256": "c695234ab1735564e76cc6a189dec316e0998e97174ba5b9e061be313bddd10a"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-linux-armv7.tar.gz",
+              "size": 7372668,
+              "sha256": "69e1f2964cf8a2e6a7cb6aa3b050d0af71ca7228b698d9e2204f58574f14e133"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-linux-arm64.tar.gz",
+              "size": 7098278,
+              "sha256": "38fba856046d626a56c1dcb75d411fb6dcd9fa116cc53c6691641a3067ae4a23"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-windows-amd64.zip",
+              "size": 7889139,
+              "sha256": "6b54855ce8c0aae8e2dd416d793ff65bcbba3f5b0863e1d6b0c7db39d4d9fdad"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyRigs/releases/download/v0.5.0/wittyrigs-0.5.0-windows-arm64.zip",
+              "size": 7103594,
+              "sha256": "cc2dabd0d1317985c3d034c3dd95d5b40dc12ee26bd239937622ceddc80f6c88"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittyrigs",
+                "title": "Game rigs"
+              },
+              {
+                "id": "wittyrigs-rig",
+                "title": "{title}"
+              },
+              {
+                "id": "wittyrigs-local",
+                "title": "This server's Sunshine"
+              }
+            ],
+            "settings": true,
+            "sources": 4
+          },
+          "integration": {
+            "routes": 17,
+            "screens": [
+              "/rigs/library/:id",
+              "/rigs/game/:id",
+              "/rigs/play/:id"
+            ],
+            "settings": [
+              "Game rigs",
+              "WittyRigs"
+            ],
+            "data": true,
+            "feature": "games"
+          }
+        },
+        {
           "version": "0.4.4",
           "delivery": "helper",
           "api": 5,
@@ -5115,6 +6324,40 @@
       "stays": "The numbers stay with the server, which collects them and decides who sees what, with or without this module. Saved layouts stay with each person's account.",
       "versions": [
         {
+          "version": "0.4.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.3.x line.",
+          "sums": "https://github.com/wittywilla/WittyStats/releases/download/v0.4.0/wittystats-0.4.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyStats/releases/download/v0.4.0/wittystats-0.4.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyStats/releases/download/v0.4.0/wittystats-0.4.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyStats/releases/download/v0.4.0/wittystats-0.4.0-web.tar.gz",
+              "size": 85508,
+              "sha256": "8ba55fbc469e9222be3bb6dda641ed6d086ab224ffbdb8a8d126c8a91d688720"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittystats",
+                "title": "Statistics"
+              }
+            ],
+            "navigation": [
+              "Statistics"
+            ],
+            "settings": true
+          },
+          "integration": {}
+        },
+        {
           "version": "0.3.1",
           "delivery": "web",
           "api": 5,
@@ -5205,6 +6448,105 @@
       "updates": "All of it: every kind of tuner, finding them, reading their channels, scanning and checking them, the guide sources, opening a stream, and Settings, Live TV & tuners and the first-run step on every app.",
       "stays": "The guide, recordings, favourites and sets stay with the server, and so does refusing encrypted channels, on purpose: the server watches every stream itself. Your tuners, channels and guide sources are WittyTuner's own, in its data folder.",
       "versions": [
+        {
+          "version": "0.6.0",
+          "delivery": "helper",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "permissions": [
+            "network",
+            "programs",
+            "devices",
+            "data"
+          ],
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.5.x line.",
+          "sums": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-module.json",
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-darwin-amd64.tar.gz",
+              "size": 6205238,
+              "sha256": "71ff8d4939430f485afd384680d18a3248d9395d60d3f5c9b21336f831c362e9"
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-darwin-arm64.tar.gz",
+              "size": 5791892,
+              "sha256": "cfc6abc930cfbf1476d1f7470ab9ba39caf12be76cab7b840ad3dfb179008bc2"
+            },
+            "freebsd-amd64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-freebsd-amd64.tar.gz",
+              "size": 6081302,
+              "sha256": "afe29a885d6b34d7d334bc347754339f56154897e1d264e33e23ee58952b5902"
+            },
+            "freebsd-arm64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-freebsd-arm64.tar.gz",
+              "size": 5554500,
+              "sha256": "180463fe936ee1c40623d1d3316c2906c14768759e2549d8a664fc5e01f34600"
+            },
+            "linux-386": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-linux-386.tar.gz",
+              "size": 5933264,
+              "sha256": "a33d4bd50ffa72a2bb38d9c0861a2d4e62004beda9f5c8bf129126755c3d2570"
+            },
+            "linux-amd64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-linux-amd64.tar.gz",
+              "size": 6226951,
+              "sha256": "cdfca773ed8476a3690d9fcb7c265d135b0464e5b65de04b06a28a40ae01cacb"
+            },
+            "linux-arm": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-linux-armv7.tar.gz",
+              "size": 5945687,
+              "sha256": "14bf0123149fa3d92bdf72a27696d8265dbcbf4243c5653de8980a9b02d95bb9"
+            },
+            "linux-arm64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-linux-arm64.tar.gz",
+              "size": 5686772,
+              "sha256": "340e202f554c94991c8333572f0d16580a89a7c750a506633ab2b69095425214"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-windows-amd64.zip",
+              "size": 6309578,
+              "sha256": "abf8d45da7b6e32b769ae21737a614f924eb3a473c760f419ecf70b76c30a4d4"
+            },
+            "windows-arm64": {
+              "url": "https://github.com/wittywilla/WittyTuner/releases/download/v0.6.0/wittytuner-0.6.0-windows-arm64.zip",
+              "size": 5698194,
+              "sha256": "2021c6a3d19d2543eff396f0d9912bf4f39d2a8b5b5836d54780d01a2573387f"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "pages": [
+              {
+                "id": "wittytuner",
+                "title": "Live TV & tuners"
+              },
+              {
+                "id": "wittytuner-tuner",
+                "title": "{title}"
+              },
+              {
+                "id": "wittytuner-setup",
+                "title": "Set up live TV"
+              }
+            ],
+            "sources": 6
+          },
+          "integration": {
+            "routes": 24,
+            "screens": [
+              "/tv/encrypted"
+            ],
+            "settings": [
+              "Live TV & tuners"
+            ],
+            "data": true
+          }
+        },
         {
           "version": "0.5.1",
           "delivery": "helper",
@@ -5520,6 +6862,31 @@
       "updates": "The visualizer itself: its effects and the list of them every app reads (its settings page), how it listens to the music, its controls and its look. New effects can arrive this way.",
       "stays": "Where it's shown in the audio player (the player's visualizer place) and how settings are saved per person stay with the server.",
       "versions": [
+        {
+          "version": "0.5.0",
+          "delivery": "web",
+          "api": 6,
+          "minServer": "0.9.0-alpha",
+          "maxServer": "0.9.x",
+          "license": "AGPL-3.0-or-later",
+          "released": "2026-11-30",
+          "changelog": "### What's new\n\n- **Made for WittyMediaServer 0.9.** Module API 6, built with WittyModule 0.6.0, for servers 0.9.0-alpha to 0.9.x. Servers 0.8.x keep the 0.4.x line.",
+          "sums": "https://github.com/wittywilla/WittyVisualizer/releases/download/v0.5.0/wittyvisualizer-0.5.0-SHA256SUMS.txt",
+          "sig": "https://github.com/wittywilla/WittyVisualizer/releases/download/v0.5.0/wittyvisualizer-0.5.0-SHA256SUMS.txt.sig",
+          "manifest": "https://github.com/wittywilla/WittyVisualizer/releases/download/v0.5.0/wittyvisualizer-0.5.0-module.json",
+          "platforms": {
+            "all": {
+              "url": "https://github.com/wittywilla/WittyVisualizer/releases/download/v0.5.0/wittyvisualizer-0.5.0-web.tar.gz",
+              "size": 87449,
+              "sha256": "16f4e25de401cc60b528c9fa5d42aad5c811af2c18ecd3aa0d849abac17f0b6b"
+            }
+          },
+          "status": "stable",
+          "ui": {
+            "settings": true
+          },
+          "integration": {}
+        },
         {
           "version": "0.4.3",
           "delivery": "web",
