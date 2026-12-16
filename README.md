@@ -46,7 +46,7 @@ There's no program here: the file is the same for a server on any system. The sc
 CI checks the file and the icons:
 
 ```bash
-go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.5.4 catalog-check catalog.json
+go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.6.0 catalog-check catalog.json
 ```
 
 ```bash
@@ -68,7 +68,7 @@ node scripts/check-api.mjs catalog.json
 **To list a new module,** add it to `catalog.json` by hand with `"versions": []` and raise `serial`, or run:
 
 ```bash
-go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.5.4 catalog-add -catalog catalog.json -pub <module public key> <folder of its release files>
+go run github.com/wittywilla/wittymodule/cmd/wittymodule@v0.6.0 catalog-add -catalog catalog.json -pub <module public key> <folder of its release files>
 ```
 
 Versions are never edited after they're listed. To take one back, set `withdrawn` on it, as well as using the withdraw workflow in the module's own repository, and raise `serial`.
@@ -97,7 +97,7 @@ A version is listed the usual way, by `scripts/refresh.sh` or `catalog-add`, fro
 | `ui` | A summary of its `sdui.json`. See below. |
 | `integration` | A summary of its `integration.json`. See below. |
 
-Before listing one, check the release with `wittymodule check` on the module's folder, which requires and checks `sdui.json` and `integration.json`. The workflows here run WittyModule v0.5.4, pinned in `ci.yml`, `publish.yml` and `scripts/refresh.sh`. The numbers in `check-api.mjs` are raised in the same change as the first version of a newer API.
+Before listing one, check the release with `wittymodule check` on the module's folder, which requires and checks `sdui.json` and `integration.json`. The workflows here run WittyModule v0.6.0, pinned in `ci.yml`, `publish.yml` and `scripts/refresh.sh`. The numbers in `check-api.mjs` are raised in the same change as the first version of a newer API.
 
 ### What it adds to the apps, and how finished it is: `ui` and `status`
 
@@ -117,7 +117,7 @@ A server goes by the release itself, never by these copies: it reads the status 
 
 ### What it adds to a server: `integration`
 
-A module owns its whole feature: its routes on the server, its screens in the web app, its settings, its setup steps, its own database and its lifecycle, all declared in `integration.json` beside `module.json` (WittyMediaServer's `docs/MODULES-API5.md`, which keeps its old name and covers module API 6). A helper, program or web bundle must carry it: `wittymodule check` and `catalog-add` refuse one without it, or with one that doesn't pass the checks a server makes.
+A module owns its whole feature: its routes on the server, its screens in the web app, its settings, its setup steps, its own database and its lifecycle, all declared in `integration.json` beside `module.json` (WittyMediaServer's `docs/MODULES-API6.md`). A helper, program or web bundle must carry it: `wittymodule check` and `catalog-add` refuse one without it, or with one that doesn't pass the checks a server makes.
 
 `catalog-add` writes a summary of it into the version's entry, read from the `integration.json` inside the signed archive. A server's store shows it on the module's page as **What this adds**, before anything is downloaded; once a version is installed, the server reads the file itself, which says more (who may call each route, the setup steps, the kinds of library whose pages it draws).
 
